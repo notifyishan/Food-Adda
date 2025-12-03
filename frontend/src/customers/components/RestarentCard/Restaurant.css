@@ -1,0 +1,13 @@
+.productCard .textPart {
+  transition: transform 0.3s ease-out;
+}
+
+.productCard:hover .textPart {
+  transform: translateY(-0.5rem);
+  background: #1A1A2E;
+  border-radius: 0 0 16px 16px;
+}
+
+.productCard:hover {
+  box-shadow: 0 8px 30px rgba(255, 107, 53, 0.15);
+}

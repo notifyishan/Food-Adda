@@ -1,0 +1,21 @@
+# Node
+frontend/node_modules/
+frontend/build/
+
+# Java
+backend/target/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+__MACOSX/
+
+# Env
+.env
+.env.*

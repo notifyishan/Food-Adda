@@ -1,0 +1,126 @@
+@startuml
+!theme plain
+title Food Adda - System Architecture
+
+class User {
+    - Long id
+    - String fullName
+    - String email
+    - String password
+    - USER_ROLE role
+    - String status
+    + List<Order> orders
+    + List<RestaurantDto> favorites
+    + List<Address> addresses
+}
+
+class Restaurant {
+    - Long id
+    - String name
+    - String description
+    - String cuisineType
+    - String openingHours
+    - int numRating
+    - LocalDateTime registrationDate
+    - boolean open
+    + List<String> images
+    + User owner
+    + Address address
+    + ContactInformation contactInformation
+    + List<Order> orders
+    + List<Food> foods
+}
+
+class Food {
+    - Long id
+    - String name
+    - String description
+    - Long price
+    - boolean available
+    - boolean isVegetarian
+    - Date creationDate
+    + List<String> images
+    + Category foodCategory
+    + Restaurant restaurant
+}
+
+class Category {
+    - Long id
+    - String name
+    + Restaurant restaurant
+}
+
+class Order {
+    - Long id
+    - Long totalAmount
+    - String orderStatus
+    - Date createdAt
+    + User customer
+    + Restaurant restaurant
+    + Address deliveryAddress
+    + List<OrderItem> items
+}
+
+class OrderItem {
+    - Long id
+    - int quantity
+    - Long totalPrice
+    + List<String> ingredients
+    + Food food
+}
+
+class Cart {
+    - Long id
+    - Long total
+    + User customer
+    + List<CartItem> items
+}
+
+class CartItem {
+    - Long id
+    - int quantity
+    - Long totalPrice
+    + List<String> ingredients
+    + Cart cart
+    + Food food
+}
+
+class Address {
+    - Long id
+    - String fullName
+    - String streetAddress
+    - String city
+    - String state
+    - String postalCode
+    - String country
+}
+
+class ContactInformation {
+    - String email
+    - String mobile
+    - String twitter
+    - String instagram
+}
+
+' Relationships
+User ||--o{ Order : "places"
+User ||--o{ Address : "has"
+User ||--|| Cart : "owns"
+User ||--o| Restaurant : "owns"
+
+Restaurant ||--o{ Food : "serves"
+Restaurant ||--o{ Category : "has"
+Restaurant ||--o{ Order : "fulfills"
+Restaurant ||--|| Address : "located at"
+Restaurant *-- ContactInformation : "contact info"
+
+Food }o--|| Category : "belongs to"
+Food ||--o{ OrderItem : "ordered as"
+Food ||--o{ CartItem : "added to cart"
+
+Order ||--o{ OrderItem : "contains"
+Order }o--|| Address : "delivered to"
+
+Cart ||--o{ CartItem : "contains"
+
+@enduml
